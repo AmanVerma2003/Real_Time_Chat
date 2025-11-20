@@ -1,0 +1,43 @@
+                registry.addEndpoint("/chat")
+                                .setAllowedOrigins("http://localhost:5173")
+                                .withSockJS();
+In this
+.addEndPoint -> .addEndpoint() method is primarily used in the context of WebSocket configuration,
+                specifically when setting up STOMP (Simple Text Oriented Messaging Protocol) over WebSockets.
+                It is part of the StompEndpointRegistry interface, which is used within a
+                WebSocketMessageBrokerConfigurer implementation.
+
+.setAllowedOrigins -> In Spring Boot, .setAllowedOrigins() is a method used within the CorsConfiguration class
+                      to specify which origins (domains, protocols, and ports) are permitted to access resources
+                      on your server through Cross-Origin Resource Sharing (CORS).
+
+.withSockJS -> The .withSockJS() method is used in Spring Framework's WebSocket configuration to enable
+               SockJS fallback options. This ensures that real-time communication in your application can
+               function even in environments where native WebSockets are not supported, such as older browsers
+               or behind restrictive corporate proxies.
+
+
+               registry.enableSimpleBroker("/topic");
+registry.enableSimpleBroker -> registry.enableSimpleBroker("/topic") in Spring Boot is used to enable an in-memory
+                               message broker that handles broadcasting messages to all clients subscribed to a
+                               specific destination prefix, like /topic. This configuration is part of setting up
+                               a WebSocket-based messaging system, allowing for a publish-subscribe model where
+                               clients can subscribe to topics and receive messages sent to that topic.
+
+
+               registry.setApplicationDestinationPrefixes("/app");
+registry.setApplicationDestinationPrefixes -> registry.setApplicationDestinationPrefixes in Spring's WebSocket
+                                              configuration (specifically within WebSocketMessageBrokerConfigurer)
+                                              is used to define prefixes for destinations that are handled by
+                                              methods annotated with @MessageMapping in your application's controllers.
+
+                USE OF STOMP JS
+STOMP.js is a JavaScript client library used to interact with STOMP (Simple Text Oriented Messaging Protocol)
+message brokers over WebSockets. It simplifies real-time communication in web applications by providing a
+structured way to send and receive messages.
+
+                USE OF SOCK JS
+SockJS is a JavaScript library designed to provide a WebSocket-like object in web browsers, with automatic
+fallback mechanisms for environments where native WebSockets are unavailable or restricted. It aims to offer
+a consistent, cross-browser API for establishing a low-latency, full-duplex, cross-domain communication channel
+between a browser and a web server.
